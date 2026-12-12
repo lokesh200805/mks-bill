@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#702477" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="मालवी किराना स्टोर, अमरवाड़ा के लिए तेज, सरल और ऑफ़लाइन हिंदी मोबाइल बिलिंग और UPI QR रसीद ऐप" />
+  <meta property="og:title" content="मालवी किराना स्टोर — बिलिंग ऐप" />
+  <meta property="og:description" content="मालवी किराना स्टोर, अमरवाड़ा के लिए ऑफ़लाइन हिंदी मोबाइल बिलिंग, उधारी खाता और UPI QR रसीद ऐप" />
+  <meta property="og:image" content="./assets/icons/icon-512.png" />
+  <title>मालवी किराना स्टोर — बिलिंग ऐप</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- वैकल्पिक पिन लॉगिन स्क्रीन (सेटिंग से चालू/लॉक करने पर) -->
+  <section id="login-screen" class="login-screen hidden" aria-label="मालवी किराना स्टोर लॉगिन">
+    <div class="login-card">
+      <img src="./assets/images/logo-transparent.png" alt="मालवी किराना स्टोर लोगो" class="login-logo-img" />
+      <h2 class="login-shop-title" id="login-shop-name">मालवी किराना स्टोर</h2>
+      <p class="login-shop-sub" id="login-shop-sub">पुराने नवदीप स्कूल के पास, वार्ड नंबर 2, अमरवाड़ा</p>
+      <div class="field" style="text-align:left;margin-top:14px;">
+        <label class="field-label" for="login-pin-input">सुरक्षा पिन दर्ज करें</label>
+        <input type="password" id="login-pin-input" class="input" inputmode="numeric" maxlength="8" placeholder="पिन दर्ज करें" autocomplete="current-password" />
+      </div>
+      <div class="error-text hidden" id="login-pin-error" style="margin-top:6px;">गलत पिन! कृपया सही पिन दर्ज करें।</div>
+      <button type="button" class="btn btn-primary btn-block" id="login-unlock-btn" style="margin-top:14px;">ऐप खोलें</button>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell">
+    <!-- शीर्ष नेविगेशन हेडर (आधिकारिक लोगो सहित) -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-group" id="brand-header-btn" role="button" tabindex="0" aria-label="मालवी किराना स्टोर होम">
+          <div class="brand-logo-wrap">
+            <img src="./assets/images/logo.png" alt="मालवी किराना स्टोर लोगो" class="brand-logo-img" />
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title" id="header-shop-name">मालवी किराना स्टोर</h1>
+            <p class="brand-subtitle" id="header-shop-sub">वार्ड नंबर 2, अमरवाड़ा • 9755434190</p>
+          </div>
+        </div>
+        <div class="top-bar-actions">
+          <span class="net-badge" id="net-status-badge" title="नेटवर्क और ऑफ़लाइन स्थिति">ऑफ़लाइन तैयार</span>
+          <button type="button" class="icon-btn hidden" id="lock-app-btn" aria-label="ऐप लॉक करें" title="लॉगिन लॉक">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn hidden" id="pwa-install-btn" aria-label="ऐप इंस्टॉल करें" title="होम स्क्रीन पर जोड़ें">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="डार्क मोड बदलें" title="लाइट / डार्क मोड">
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- मुख्य सामग्री क्षेत्र -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div class="loading-screen" id="initial-loader">
+        <img src="./assets/images/logo-transparent.png" alt="मालवी किराना स्टोर" class="splash-logo-img" />
+        <div class="spinner" aria-hidden="true"></div>
+        <p style="font-weight:700;color:var(--purple-700);">मालवी किराना स्टोर बिलिंग ऐप लोड हो रहा है...</p>
+      </div>
+    </main>
+
+    <!-- निचला नेविगेशन बार (Android मोबाइल प्रथम) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="मुख्य नेविगेशन">
+      <button type="button" class="nav-item active" data-route="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+        </svg>
+        <span>होम</span>
+      </button>
+
+      <button type="button" class="nav-item nav-item-primary" data-route="billing">
+        <span class="nav-pill-bg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+        <span>नया बिल</span>
+      </button>
+
+      <button type="button" class="nav-item" data-route="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z" />
+          <path d="M14 2v6h6M8 12h8M8 16h5" />
+        </svg>
+        <span>पुराने बिल</span>
+      </button>
+
+      <button type="button" class="nav-item" data-route="customers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>ग्राहक</span>
+      </button>
+
+      <button type="button" class="nav-item" data-route="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>सेटिंग</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- मोडल एवं सूचना परतें -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- प्रिंट करने के लिए अदृश्य A4 लैंडस्केप क्षेत्र -->
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <!-- मॉड्यूल स्क्रिप्ट क्रम से लोड -->
+  <script defer src="./js/utils.js"></script>
+  <script defer src="./js/qr.js"></script>
+  <script defer src="./js/db.js"></script>
+  <script defer src="./js/store.js"></script>
+  <script defer src="./js/pdf-generator.js"></script>
+  <script defer src="./js/whatsapp.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/views/dashboard.js"></script>
+  <script defer src="./js/views/billing.js"></script>
+  <script defer src="./js/views/history.js"></script>
+  <script defer src="./js/views/customers.js"></script>
+  <script defer src="./js/views/settings.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
